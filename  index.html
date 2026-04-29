@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prince OKAFOR - Data & IA | Alternance 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0055a0;
+            --secondary: #1a73e8;
+            --accent: #4285f4;
+            --dark: #202124;
+            --gray: #5f6368;
+            --success: #34a853;
+        }
+        body { font-family: 'Roboto', sans-serif; line-height: 1.6; color: var(--dark); overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* HEADER */
+        header {
+            background: rgba(255,255,255,0.96);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+        .logo { font-size: 22px; font-weight: 700; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .nav-links { display: flex; gap: 26px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; font-size: 14px; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content:''; position:absolute; bottom:-5px; left:0; width:0; height:2px; background:var(--primary); transition:width 0.3s; }
+        .nav-links a:hover::after { width:100%; }
+        .nav-links a:hover { color: var(--primary); }
+        .menu-toggle { display:none; background:none; border:none; font-size:24px; color:var(--primary); cursor:pointer; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            background: linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(225,240,255,0.92) 100%);
+            position: relative; overflow: hidden; padding-top: 80px;
+        }
+        .hero::before {
+            content:''; position:absolute; top:-100px; right:-100px;
+            width:550px; height:550px; border-radius:50%;
+            background: radial-gradient(circle, rgba(0,85,160,0.08), transparent 70%);
+        }
+        .hero-content { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center; position: relative; z-index:1; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(0,85,160,0.09); color: var(--primary);
+            padding: 7px 16px; border-radius: 30px; font-size: 13px; font-weight: 600;
+            margin-bottom: 18px; border: 1px solid rgba(0,85,160,0.18);
+        }
+        .hero-text h1 {
+            font-size: 50px; font-weight: 700; margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.15;
+        }
+        .subtitle { font-size: 20px; color: var(--gray); margin-bottom: 22px; font-weight: 400; }
+        .hero-text p { font-size: 16px; color: var(--gray); margin-bottom: 32px; line-height: 1.75; }
+        .cta-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn {
+            padding: 13px 32px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600;
+            cursor: pointer; transition: all 0.3s; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 15px rgba(0,85,160,0.28); }
+        .btn-primary:hover { background: var(--secondary); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,85,160,0.38); }
+        .btn-secondary { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-secondary:hover { background: var(--primary); color: white; transform: translateY(-3px); }
+
+        .hero-visual { display: flex; flex-direction: column; gap: 14px; }
+        .data-card {
+            background: white; border-radius: 14px; padding: 18px 22px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.09); display: flex; align-items: center; gap: 14px;
+            animation: slideIn 0.6s ease forwards; opacity: 0;
+        }
+        .data-card:nth-child(1){animation-delay:0.2s} .data-card:nth-child(2){animation-delay:0.4s}
+        .data-card:nth-child(3){animation-delay:0.6s} .data-card:nth-child(4){animation-delay:0.8s}
+        @keyframes slideIn { from{opacity:0;transform:translateX(28px)} to{opacity:1;transform:translateX(0)} }
+        .dc-icon { width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:19px; color:white; flex-shrink:0; }
+        .dc-blue{background:linear-gradient(135deg,#0055a0,#1a73e8)} .dc-green{background:linear-gradient(135deg,#34a853,#0f9d58)}
+        .dc-orange{background:linear-gradient(135deg,#fbbc05,#f09300)} .dc-purple{background:linear-gradient(135deg,#764ba2,#667eea)}
+        .dc-label{font-size:11px;color:var(--gray);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+        .dc-val{font-size:15px;font-weight:700;color:var(--dark)}
+
+        /* SECTIONS */
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 38px; font-weight: 700; color: var(--primary); margin-bottom: 12px; position: relative; display: inline-block; }
+        .section-title h2::after { content:''; position:absolute; bottom:-10px; left:50%; transform:translateX(-50%); width:65px; height:4px; background:var(--accent); border-radius:2px; }
+        .section-title p { font-size: 16px; color: var(--gray); margin-top: 18px; }
+
+        /* ABOUT */
+        .about { padding: 100px 0; background: white; }
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+        .about-text h3 { font-size: 28px; font-weight: 600; margin-bottom: 18px; color: var(--dark); }
+        .about-text p { margin-bottom: 16px; font-size: 15px; color: var(--gray); line-height: 1.8; }
+        .about-stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 28px; }
+        .stat-item { text-align:center; padding:20px; background:linear-gradient(135deg,var(--primary),var(--secondary)); border-radius:14px; color:white; transition:transform 0.3s; }
+        .stat-item:hover { transform: translateY(-8px); }
+        .stat-number { font-size: 34px; font-weight: 700; margin-bottom: 5px; }
+        .stat-label { font-size: 13px; opacity: 0.9; }
+        #photoInput { display: none; }
+
+        .infos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .info-box { background: #f0f6ff; border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 16px; }
+        .info-box .info-label { font-size: 11px; color: var(--gray); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+        .info-box .info-val { font-size: 14px; font-weight: 700; color: var(--dark); margin-top: 3px; }
+
+        /* SKILLS */
+        .skills { padding: 100px 0; background: linear-gradient(135deg,#f5f7fa,#e4edf5); }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 28px; }
+        .skill-card { background:white; padding:28px; border-radius:16px; box-shadow:0 4px 18px rgba(0,0,0,0.07); transition:all 0.3s; text-align:center; }
+        .skill-card:hover { transform:translateY(-10px); box-shadow:0 15px 32px rgba(0,0,0,0.13); }
+        .skill-icon { font-size: 40px; color: var(--primary); margin-bottom: 16px; }
+        .skill-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 14px; color: var(--dark); }
+        .skill-list { list-style: none; text-align: left; }
+        .skill-list li { padding: 7px 0; border-bottom: 1px solid #eee; color: var(--gray); font-size: 14px; display: flex; align-items: center; gap: 8px; }
+        .skill-list li:last-child { border-bottom: none; }
+        .skill-list li i { color: var(--success); font-size: 11px; }
+
+        /* EXPERIENCES */
+        .experiences { padding: 100px 0; background: white; }
+        .timeline { position:relative; max-width:900px; margin:0 auto; padding-left:28px; }
+        .timeline::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:linear-gradient(to bottom,var(--primary),var(--accent)); border-radius:2px; }
+        .timeline-item { position:relative; margin-bottom:44px; padding-left:32px; }
+        .timeline-item::before { content:''; position:absolute; left:-38px; top:22px; width:15px; height:15px; border-radius:50%; background:var(--primary); border:3px solid white; box-shadow:0 0 0 3px var(--primary); }
+        .exp-card { background:white; border-radius:14px; padding:26px 30px; box-shadow:0 4px 22px rgba(0,0,0,0.08); border-left:4px solid var(--primary); transition:all 0.3s; }
+        .exp-card:hover { transform:translateX(8px); box-shadow:0 10px 32px rgba(0,0,0,0.13); }
+        .exp-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; flex-wrap:wrap; gap:10px; }
+        .exp-company { font-size:13px; color:var(--primary); font-weight:700; margin-bottom:3px; }
+        .exp-title { font-size:19px; font-weight:700; color:var(--dark); }
+        .exp-date { background:#e8f0fe; color:var(--primary); padding:5px 13px; border-radius:20px; font-size:12px; font-weight:700; white-space:nowrap; }
+        .exp-card ul { list-style:none; margin-top:12px; }
+        .exp-card ul li { padding:4px 0; color:var(--gray); font-size:14px; display:flex; align-items:flex-start; gap:9px; }
+        .exp-card ul li::before { content:'▸'; color:var(--primary); font-size:12px; margin-top:2px; flex-shrink:0; }
+        .exp-skills { display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
+        .exp-skill-tag { background:#f0f4ff; color:var(--primary); padding:4px 11px; border-radius:20px; font-size:12px; font-weight:600; border:1px solid rgba(0,85,160,0.14); }
+
+        /* PROJECTS */
+        .projects { padding: 100px 0; background: linear-gradient(135deg,#f5f7fa,#e4edf5); }
+        .projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:32px; }
+        .project-card { background:white; border-radius:16px; overflow:hidden; box-shadow:0 5px 20px rgba(0,0,0,0.08); transition:all 0.3s; }
+        .project-card:hover { transform:translateY(-10px); box-shadow:0 18px 42px rgba(0,0,0,0.15); }
+        .project-image { height:170px; display:flex; align-items:center; justify-content:center; color:white; font-size:50px; position:relative; overflow:hidden; }
+        .project-image::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.12); }
+        .project-image i { position:relative; z-index:1; }
+        .pi-1{background:linear-gradient(135deg,#0055a0,#4285f4)} .pi-2{background:linear-gradient(135deg,#34a853,#0f9d58)}
+        .project-content { padding:24px 26px; }
+        .project-content h3 { font-size:20px; font-weight:700; margin-bottom:7px; color:var(--dark); }
+        .project-content .date { color:var(--accent); font-weight:600; margin-bottom:10px; display:block; font-size:13px; }
+        .project-content p { color:var(--gray); margin-bottom:14px; line-height:1.7; font-size:14px; }
+        .project-tags { display:flex; flex-wrap:wrap; gap:7px; }
+        .tag { background:#e8f0fe; color:var(--primary); padding:4px 12px; border-radius:20px; font-size:12px; font-weight:600; }
+
+        /* CERTIFICATIONS */
+        .certifications { padding:100px 0; background:linear-gradient(135deg,#0a2540,#0055a0); color:white; }
+        .certifications .section-title h2 { color:white; }
+        .certifications .section-title p { color:rgba(255,255,255,0.72); }
+        .certifications .section-title h2::after { background:rgba(255,255,255,0.45); }
+        .certifications-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:26px; }
+        .cert-card { background:rgba(255,255,255,0.08); padding:32px 26px; border-radius:16px; text-align:center; backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.14); transition:all 0.3s; }
+        .cert-card:hover { background:rgba(255,255,255,0.15); transform:translateY(-10px); border-color:rgba(255,255,255,0.28); }
+        .cert-icon { font-size:48px; margin-bottom:16px; }
+        .cert-card h3 { font-size:18px; font-weight:700; margin-bottom:8px; }
+        .cert-card p { opacity:0.8; font-size:13px; line-height:1.6; }
+
+        /* CONTACT */
+        .contact { padding:100px 0; background:white; }
+        .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; margin-top:50px; }
+        .contact-info { display:flex; flex-direction:column; gap:26px; }
+        .contact-item { display:flex; gap:16px; align-items:flex-start; }
+        .contact-icon-wrap { width:50px; height:50px; border-radius:13px; background:linear-gradient(135deg,var(--primary),var(--secondary)); display:flex; align-items:center; justify-content:center; color:white; font-size:19px; flex-shrink:0; }
+        .contact-text h3 { font-size:16px; font-weight:600; margin-bottom:3px; color:var(--dark); }
+        .contact-text p, .contact-text a { color:var(--gray); text-decoration:none; transition:color 0.3s; font-size:14px; }
+        .contact-text a:hover { color:var(--primary); }
+        .contact-cta { margin-top:10px; padding:24px; background:linear-gradient(135deg,#f0f6ff,#e8f0fe); border-radius:16px; border:1px solid rgba(0,85,160,0.11); }
+        .contact-cta h3 { font-size:17px; font-weight:700; color:var(--dark); margin-bottom:8px; }
+        .contact-cta p { color:var(--gray); margin-bottom:16px; font-size:14px; line-height:1.6; }
+
+        /* FORM */
+        .contact-form .form-group { margin-bottom:16px; }
+        .contact-form input, .contact-form textarea {
+            width:100%; padding:13px 16px; border:2px solid #e0e0e0; border-radius:10px;
+            font-size:14px; font-family:'Roboto',sans-serif; transition:border-color 0.3s; background:#fafafa;
+        }
+        .contact-form input:focus, .contact-form textarea:focus { outline:none; border-color:var(--primary); background:white; }
+        .contact-form textarea { min-height:130px; resize:vertical; }
+
+        /* Toast notification */
+        .toast {
+            position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+            background: var(--success); color: white;
+            padding: 16px 24px; border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            display: flex; align-items: center; gap: 12px;
+            font-weight: 600; font-size: 15px;
+            transform: translateY(100px); opacity: 0;
+            transition: all 0.4s cubic-bezier(.175,.885,.32,1.275);
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.error { background: #ea4335; }
+
+        /* FOOTER */
+        footer { background:var(--dark); color:white; padding:55px 0 28px; }
+        .footer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:36px; margin-bottom:36px; }
+        .footer-col h3 { font-size:17px; font-weight:600; margin-bottom:20px; position:relative; padding-bottom:10px; }
+        .footer-col h3::after { content:''; position:absolute; bottom:0; left:0; width:38px; height:3px; background:var(--accent); }
+        .footer-links { list-style:none; }
+        .footer-links li { margin-bottom:9px; }
+        .footer-links a { color:#aaa; text-decoration:none; transition:color 0.3s; font-size:13px; }
+        .footer-links a:hover { color:white; }
+        .social-links { display:flex; gap:10px; margin-top:16px; }
+        .social-links a { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; background:#333; border-radius:10px; color:white; text-decoration:none; transition:all 0.3s; font-size:16px; }
+        .social-links a:hover { transform:translateY(-3px); }
+        .social-links a.linkedin:hover { background:#0077b5; }
+        .social-links a.github:hover { background:#333; outline: 2px solid #aaa; }
+        .copyright { text-align:center; padding-top:28px; border-top:1px solid #333; color:#666; font-size:13px; }
+
+        /* RESPONSIVE */
+        @media(max-width:900px){
+            .hero-content,.about-content,.contact-grid{grid-template-columns:1fr;}
+            .hero-visual{display:none;}
+            .hero-text h1{font-size:38px;}
+            .photo-container { max-width: 250px; }
+        }
+        @media(max-width:768px){
+            .menu-toggle{display:block;}
+            .nav-links{position:fixed;top:74px;right:-100%;flex-direction:column;background:white;width:230px;height:calc(100vh - 74px);padding:35px 18px;transition:right 0.3s;box-shadow:-5px 0 15px rgba(0,0,0,0.1);}
+            .nav-links.active{right:0;}
+            .cta-buttons{flex-direction:column;gap:11px;}
+            .about-stats{grid-template-columns:1fr 1fr;}
+            .infos-grid{grid-template-columns:1fr;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMsg">Message envoyé avec succès !</span>
+</div>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <a href="#" class="logo"><i class="fas fa-chart-bar"></i> Prince OKAFOR</a>
+            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#skills">Compétences</a></li>
+                <li><a href="#experiences">Expériences</a></li>
+                <li><a href="#projects">Projets</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge"><i class="fas fa-graduation-cap"></i> ECE Paris — ING4 · Data &amp; IA</div>
+                <h1>Prince OKAFOR</h1>
+                <p class="subtitle">Data Analyst · Data Scientist · Ingénieur IA</p>
+                <p>Étudiant ingénieur à ECE Paris, je transforme des données brutes en décisions stratégiques grâce à Python, SQL et Power BI. Disponible en alternance dès <strong>septembre 2026</strong> (rythme régulier).</p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket"></i> Mes Projets</a>
+                    <a href="#contact" class="btn btn-secondary"><i class="fas fa-envelope"></i> Me Contacter</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="data-card">
+                    <div class="dc-icon dc-blue"><i class="fab fa-python"></i></div>
+                    <div><div class="dc-label">Langage principal</div><div class="dc-val">Python · NumPy · Pandas</div></div>
+                </div>
+                <div class="data-card">
+                    <div class="dc-icon dc-green"><i class="fas fa-chart-bar"></i></div>
+                    <div><div class="dc-label">Visualisation</div><div class="dc-val">Power BI · Tableau · Streamlit</div></div>
+                </div>
+                <div class="data-card">
+                    <div class="dc-icon dc-orange"><i class="fab fa-microsoft"></i></div>
+                    <div><div class="dc-label">Certification</div><div class="dc-val">Microsoft Azure AI-900</div></div>
+                </div>
+                <div class="data-card">
+                    <div class="dc-icon dc-purple"><i class="fas fa-brain"></i></div>
+                    <div><div class="dc-label">Domaine</div><div class="dc-val">Machine Learning · BI · ETL</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="section-title">
+            <h2>À propos de moi</h2>
+            <p>Passionné par la data science et l'intelligence artificielle</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Étudiant Ingénieur en Data & IA</h3>
+                <p>Je suis actuellement en <strong>4ème année du cycle ingénieur à ECE Paris</strong>, avec une spécialisation en <strong>Data & Intelligence Artificielle</strong>. Mon objectif est de devenir un expert dans l'analyse de données et le machine learning, pour aider les entreprises à prendre des décisions stratégiques éclairées.</p>
+                <p>Ma formation m'a permis d'acquérir des compétences solides en <strong>Python, SQL, Power BI</strong> et en développement web. J'ai également obtenu la certification <strong>Microsoft Azure AI Fundamentals (AI-900)</strong> pour renforcer mes connaissances en IA cloud.</p>
+                <p>Je recherche une <strong>alternance Data Analyst / Data Scientist</strong> à partir de <strong>septembre 2026</strong> pour mettre en pratique mes compétences et contribuer à des projets concrets à fort impact business.</p>
+                <div class="about-stats">
+                    <div class="stat-item"><div class="stat-number">4+</div><div class="stat-label">Langages maîtrisés</div></div>
+                    <div class="stat-item"><div class="stat-number">3+</div><div class="stat-label">Expériences</div></div>
+                    <div class="stat-item"><div class="stat-number">815</div><div class="stat-label">Score TOEIC</div></div>
+                    <div class="stat-item"><div class="stat-number">5+</div><div class="stat-label">Certifications</div></div>
+                </div>
+            </div>
+
+            <div>
+                <!-- ZONE PHOTO -->
+<div class="infos-grid">
+                    <div class="info-box"><div class="info-label">École</div><div class="info-val">ECE Paris</div></div>
+                    <div class="info-box"><div class="info-label">Niveau</div><div class="info-val">ING4</div></div>
+                    <div class="info-box"><div class="info-label">Spécialisation</div><div class="info-val">Data & IA</div></div>
+                    <div class="info-box"><div class="info-label">Disponibilité</div><div class="info-val">Sept. 2026</div></div>
+                    <div class="info-box"><div class="info-label">Rythme</div><div class="info-val">Rythme régulier</div></div>
+                    <div class="info-box"><div class="info-label">Localisation</div><div class="info-val">Aulnay-sous-Bois (93)</div></div>
+                    <div class="info-box"><div class="info-label">Anglais</div><div class="info-val">TOEIC 815/990</div></div>
+                    <div class="info-box"><div class="info-label">Français</div><div class="info-val">Langue maternelle</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+    <div class="container">
+        <div class="section-title">
+            <h2>Mes Compétences</h2>
+            <p>Technologies et outils que je maîtrise</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-code"></i></div>
+                <h3>Langages</h3>
+                <ul class="skill-list">
+                    <li><i class="fas fa-check-circle"></i> Python (NumPy, Pandas, Plotly)</li>
+                    <li><i class="fas fa-check-circle"></i> SQL</li>
+                    <li><i class="fas fa-check-circle"></i> HTML / CSS</li>
+                    <li><i class="fas fa-check-circle"></i> JavaScript</li>
+                    <li><i class="fas fa-check-circle"></i> Java</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-database"></i></div>
+                <h3>Outils & Frameworks</h3>
+                <ul class="skill-list">
+                    <li><i class="fas fa-check-circle"></i> Power BI</li>
+                    <li><i class="fas fa-check-circle"></i> Tableau</li>
+                    <li><i class="fas fa-check-circle"></i> Streamlit</li>
+                    <li><i class="fas fa-check-circle"></i> Django</li>
+                    <li><i class="fas fa-check-circle"></i> GitHub</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-brain"></i></div>
+                <h3>Domaines Data</h3>
+                <ul class="skill-list">
+                    <li><i class="fas fa-check-circle"></i> Machine Learning</li>
+                    <li><i class="fas fa-check-circle"></i> Data Wrangling</li>
+                    <li><i class="fas fa-check-circle"></i> Web Scraping</li>
+                    <li><i class="fas fa-check-circle"></i> Business Intelligence</li>
+                    <li><i class="fas fa-check-circle"></i> ETL / ELT</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-medal"></i></div>
+                <h3>Certifications</h3>
+                <ul class="skill-list">
+                    <li><i class="fas fa-check-circle"></i> Microsoft Azure AI-900</li>
+                    <li><i class="fas fa-check-circle"></i> Kaggle Learn</li>
+                    <li><i class="fas fa-check-circle"></i> MOOC Gestion de Projet</li>
+                    <li><i class="fas fa-check-circle"></i> Management d'équipe</li>
+                    <li><i class="fas fa-check-circle"></i> Tech Away Cyber niv.1</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPÉRIENCES -->
+<section class="experiences" id="experiences">
+    <div class="container">
+        <div class="section-title">
+            <h2>Expériences Professionnelles</h2>
+            <p>Parcours et missions réalisées en entreprise</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-company"><i class="fas fa-building" style="margin-right:5px"></i>DataMinds Consulting — Mission Freelance</div>
+                            <div class="exp-title">Analyste Data — Freelance</div>
+                        </div>
+                        <span class="exp-date">Janv. 2025 – Mars 2025</span>
+                    </div>
+                    <ul>
+                        <li>Collecte et nettoyage de données clients (+50 000 lignes) via Python (Pandas) et SQL</li>
+                        <li>Conception d'un dashboard Power BI interactif pour le suivi de la performance commerciale</li>
+                        <li>Automatisation de rapports hebdomadaires en Python avec envoi automatique par email</li>
+                        <li>Présentation des insights à la direction avec recommandations stratégiques basées sur les données</li>
+                    </ul>
+                    <div class="exp-skills">
+                        <span class="exp-skill-tag">Python</span><span class="exp-skill-tag">SQL</span>
+                        <span class="exp-skill-tag">Power BI</span><span class="exp-skill-tag">Automatisation</span><span class="exp-skill-tag">Reporting</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-company"><i class="fas fa-building" style="margin-right:5px"></i>CTEC SARL</div>
+                            <div class="exp-title">Développeur Full Stack</div>
+                        </div>
+                        <span class="exp-date">Juin 2024 – Sept. 2024</span>
+                    </div>
+                    <ul>
+                        <li>Développement d'une application de gestion de stock avec Python + Django</li>
+                        <li>Développement de sites web e-commerce avec Python</li>
+                        <li>Formation aux fondamentaux de SAP S/4HANA</li>
+                    </ul>
+                    <div class="exp-skills">
+                        <span class="exp-skill-tag">Python</span><span class="exp-skill-tag">Django</span>
+                        <span class="exp-skill-tag">SAP S/4HANA</span><span class="exp-skill-tag">E-commerce</span><span class="exp-skill-tag">Full Stack</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-company"><i class="fas fa-building" style="margin-right:5px"></i>ISNOV SARL</div>
+                            <div class="exp-title">Stagiaire Data — Découverte Data Science</div>
+                        </div>
+                        <span class="exp-date">Sept. 2024 – Oct. 2024</span>
+                    </div>
+                    <ul>
+                        <li>Nettoyage de bases de données et Data Wrangling (préparation des données brutes)</li>
+                        <li>Visualisation des données nettoyées via Power BI</li>
+                        <li>Gestion des valeurs manquantes et détection des valeurs aberrantes</li>
+                    </ul>
+                    <div class="exp-skills">
+                        <span class="exp-skill-tag">Data Wrangling</span><span class="exp-skill-tag">Power BI</span>
+                        <span class="exp-skill-tag">Nettoyage données</span><span class="exp-skill-tag">Visualisation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+    <div class="container">
+        <div class="section-title">
+            <h2>Mes Projets</h2>
+            <p>Réalisations académiques et personnelles</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image pi-1"><i class="fas fa-chart-pie"></i></div>
+                <div class="project-content">
+                    <h3>TOYS AND MODELS — Analyse des ventes</h3>
+                    <span class="date"><i class="fas fa-calendar-alt"></i> Oct. 2025 – Déc. 2025</span>
+                    <p>Analyse complète des ventes d'une entreprise de jouets : définition de KPI (CA mensuel, performance semestrielle), traitement de données volumineuses via SQL, nettoyage et fusion avec Python, dashboards Power BI et application web Streamlit.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span><span class="tag">SQL</span>
+                        <span class="tag">Power BI</span><span class="tag">Streamlit</span><span class="tag">KPI</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image pi-2"><i class="fas fa-robot"></i></div>
+                <div class="project-content">
+                    <h3>Modèle de classification — Machine Learning</h3>
+                    <span class="date"><i class="fas fa-calendar-alt"></i> Projet académique — ECE Paris</span>
+                    <p>Développement d'un modèle de classification supervisée sur un jeu de données réel. Preprocessing, feature engineering, entraînement et évaluation de plusieurs algorithmes (Random Forest, XGBoost) et comparaison des métriques de performance.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span><span class="tag">Scikit-learn</span>
+                        <span class="tag">XGBoost</span><span class="tag">Machine Learning</span><span class="tag">Pandas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certifications" id="certifications">
+    <div class="container">
+        <div class="section-title">
+            <h2>Mes Certifications</h2>
+            <p>Formations et certifications professionnelles validées</p>
+        </div>
+        <div class="certifications-grid">
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fab fa-microsoft"></i></div>
+                <h3>Microsoft Azure AI Fundamentals</h3>
+                <p>Certification AI-900</p>
+                <p>IA, Machine Learning et Cloud Computing</p>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Kaggle Learn</h3>
+                <p>Data Science & Machine Learning</p>
+                <p>Cours pratiques et compétitions de données</p>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-tasks"></i></div>
+                <h3>MOOC Gestion de Projet</h3>
+                <p>Méthodes & bonnes pratiques</p>
+                <p>Coordination d'équipes et projets IT</p>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Tech Away Cyber — Niveau 1</h3>
+                <p>Cybersécurité fondamentaux</p>
+                <p>Sensibilisation aux enjeux de sécurité informatique</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="section-title">
+            <h2>Me Contacter</h2>
+            <p>Ouvert à toute alternance Data Analyst · Data Scientist · Ingénieur IA · IA & Machine Learning</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon-wrap"><i class="fas fa-phone"></i></div>
+                    <div class="contact-text"><h3>Téléphone</h3><a href="tel:0751541906">07 51 54 19 06</a></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon-wrap"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-text"><h3>Email</h3><a href="mailto:princekwamo951@gmail.com">princekwamo951@gmail.com</a></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon-wrap"><i class="fab fa-linkedin-in"></i></div>
+                    <div class="contact-text"><h3>LinkedIn</h3><a href="https://www.linkedin.com/in/prince-kwamo-428aa23a2" target="_blank" rel="noopener">linkedin.com/in/prince-kwamo-428aa23a2</a></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon-wrap" style="background:linear-gradient(135deg,#24292e,#555);"><i class="fab fa-github"></i></div>
+                    <div class="contact-text"><h3>GitHub</h3><a href="https://github.com/OKAFORGD" target="_blank" rel="noopener">github.com/OKAFORGD</a></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon-wrap"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-text"><h3>Localisation</h3><p>Aulnay-sous-Bois, 93600 (Île-de-France)</p></div>
+                </div>
+                <div class="contact-cta">
+                    <h3>🚀 Vous recrutez en alternance ?</h3>
+                    <p>Ouvert à toute opportunité liée à la Data & l'IA : Data Analyst, Data Scientist, Ingénieur IA, ML Engineer… Disponible dès septembre 2026, rythme régulier.</p>
+                    <a href="mailto:princekwamo951@gmail.com?subject=Alternance%20Data%20Analyst%20%E2%80%94%20Opportunit%C3%A9" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Écrire directement
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <div class="form-group"><input type="text" id="senderName" placeholder="Votre nom *" required></div>
+                <div class="form-group"><input type="email" id="senderEmail" placeholder="Votre email *" required></div>
+                <div class="form-group"><input type="text" id="subject" placeholder="Sujet" value="Opportunité d'alternance Data & IA"></div>
+                <div class="form-group"><textarea id="message" placeholder="Votre message *" required></textarea></div>
+                <button onclick="sendEmail()" id="sendBtn" class="btn btn-primary" style="width:100%;justify-content:center;font-size:15px;">
+                    <i class="fas fa-paper-plane"></i> Envoyer le message
+                </button>
+                <p style="font-size:12px;color:var(--gray);margin-top:10px;text-align:center;">
+                    <i class="fas fa-lock" style="margin-right:4px;"></i>Vos données sont confidentielles et ne seront jamais partagées.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Prince OKAFOR</h3>
+                <p style="color:#aaa;font-size:13px;line-height:1.7;">Data Analyst · Data Scientist · Ingénieur IA. Ouvert à toute opportunité liée à l'Intelligence Artificielle et la Data.</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/prince-kwamo-428aa23a2" target="_blank" rel="noopener" class="linkedin" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/OKAFORGD" target="_blank" rel="noopener" class="github" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="mailto:princekwamo951@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Navigation</h3>
+                <ul class="footer-links">
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#skills">Compétences</a></li>
+                    <li><a href="#experiences">Expériences</a></li>
+                    <li><a href="#projects">Projets</a></li>
+                    <li><a href="#certifications">Certifications</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Formation</h3>
+                <ul class="footer-links">
+                    <li>ECE Paris</li>
+                    <li>4ème année Ingénieur</li>
+                    <li>Spécialisation Data & IA</li>
+                    <li>Alternance dès Sept. 2026 — Data / IA</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Prince OKAFOR — Data Analyst & Data Scientist · ECE Paris</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // ── EmailJS init ──
+    emailjs.init("opeH27vQ8dF7ZBuxh");
+
+    // ── Toast ──
+    function showToast(msg, isError = false) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMsg').textContent = msg;
+        toast.classList.toggle('error', isError);
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+
+    // ── Envoi EmailJS ──
+    function sendEmail() {
+        const name    = document.getElementById('senderName').value.trim();
+        const email   = document.getElementById('senderEmail').value.trim();
+        const subject = document.getElementById('subject').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        if (!name || !email || !message) {
+            showToast('Veuillez remplir tous les champs obligatoires (*)', true);
+            return;
+        }
+
+        const btn = document.getElementById('sendBtn');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+        btn.disabled = true;
+
+        emailjs.send("service_qwnsw4f", "template_jqz6wra", {
+            from_name:    name,
+            from_email:   email,
+            subject:      subject,
+            message:      message,
+            to_name:      "Prince OKAFOR",
+            reply_to:     email
+        }).then(() => {
+            showToast('✅ Message envoyé ! Je vous répondrai très vite.');
+            document.getElementById('senderName').value  = '';
+            document.getElementById('senderEmail').value = '';
+            document.getElementById('message').value     = '';
+            document.getElementById('subject').value     = "Opportunité d'alternance Data Analyst";
+        }).catch((err) => {
+            console.error(err);
+            showToast('Erreur lors de l\'envoi. Contactez-moi directement par email.', true);
+        }).finally(() => {
+            btn.innerHTML = '<i class="fas fa-paper-plane"></i> Envoyer le message';
+            btn.disabled  = false;
+        });
+    }
+
+
+
+    // ── Menu mobile ──
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks   = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        menuToggle.innerHTML = navLinks.classList.contains('active')
+            ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+    });
+
+    // ── Smooth scroll ──
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === '#') return;
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) window.scrollTo({ top: target.offsetTop - 78, behavior: 'smooth' });
+        });
+    });
+
+    // ── Navbar shadow on scroll ──
+    window.addEventListener('scroll', () => {
+        document.querySelector('header').style.boxShadow = window.scrollY > 50
+            ? '0 4px 30px rgba(0,0,0,0.15)' : '0 2px 20px rgba(0,0,0,0.1)';
+    });
+</script>
+</body>
+</html>
